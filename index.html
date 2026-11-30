@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Camilo — Diseñador gráfico</title>
+<title>Camilo · Diseñador gráfico</title>
 <meta name="description" content="Portfolio de Camilo, diseñador gráfico. Flyers, gráfica gastronómica y contenido para redes sociales.">
 <meta name="theme-color" content="#fbfbfd">
-<meta property="og:title" content="Camilo — Diseñador gráfico">
+<meta property="og:title" content="Camilo · Diseñador gráfico">
 <meta property="og:description" content="Flyers, gráfica gastronómica y contenido para redes sociales.">
 <meta property="og:image" content="assets/surf-dj-mateo.webp">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -24,7 +24,7 @@
   --line:rgba(0,0,0,.1);
   --accent:#0071e3;
   --accent-hover:#0077ed;
-  --radius:28px;
+  --radius:24px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -53,7 +53,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:rgba(251,251,253,.72);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid var(--line);
-  transition:background .3s;
 }
 .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em}
@@ -75,12 +74,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .eyebrow{font-size:19px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em;margin-bottom:10px}
 h1{
-  font-size:clamp(44px,8.4vw,96px);line-height:1.03;font-weight:700;letter-spacing:-.045em;
+  font-size:clamp(48px,9vw,104px);line-height:1.03;font-weight:700;letter-spacing:-.045em;
   background:linear-gradient(180deg,#1d1d1f 40%,#6e6e73);-webkit-background-clip:text;background-clip:text;color:transparent;
   padding-bottom:.08em;
 }
 .hero p.lead{
-  max-width:620px;margin:22px auto 0;font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink-2);letter-spacing:-.02em;
+  max-width:600px;margin:22px auto 0;font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink-2);letter-spacing:-.02em;
 }
 .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .btn{
@@ -100,7 +99,7 @@ h1{
   box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);
   background:#ddd;
 }
-.showcase figure:nth-child(2){width:clamp(130px,29vw,360px);transform:translateY(0)}
+.showcase figure:nth-child(2){width:clamp(130px,29vw,360px)}
 .showcase figure:nth-child(1),.showcase figure:nth-child(3){transform:translateY(40px)}
 .showcase img{width:100%;height:auto}
 .hero-fade{height:60px}
@@ -115,67 +114,48 @@ h1{
 section{padding:clamp(80px,12vw,140px) 0}
 .sec-head{text-align:center;margin-bottom:56px}
 .sec-head h2{font-size:clamp(36px,5.6vw,64px);line-height:1.06;font-weight:700;letter-spacing:-.04em}
-.sec-head p{margin:14px auto 0;max-width:560px;font-size:clamp(17px,2vw,21px);color:var(--ink-2);letter-spacing:-.015em}
+.sec-head p{margin:14px auto 0;max-width:520px;font-size:clamp(17px,2vw,21px);color:var(--ink-2);letter-spacing:-.015em}
 
 /* ---------- Work (dark) ---------- */
 #trabajos{background:#000;color:#f5f5f7}
 #trabajos .sec-head p{color:#a1a1a6}
-.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-20px 0 44px}
-.filters button{
-  font-size:14px;padding:8px 18px;border-radius:980px;background:#1d1d1f;color:#d2d2d7;
-  transition:background .25s,color .25s;
-}
-.filters button:hover{background:#2c2c2e}
-.filters button[aria-pressed="true"]{background:#f5f5f7;color:#1d1d1f}
 
-.grid{columns:3 300px;column-gap:20px}
+.grid{display:flex;gap:16px;align-items:flex-start}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+
 .card{
-  position:relative;break-inside:avoid;margin-bottom:20px;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
+  position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
   display:block;width:100%;background:#1d1d1f;text-align:left;
-  transition:transform .5s var(--ease),opacity .4s;
+  transition:transform .5s var(--ease),opacity .9s var(--ease);
 }
 .card img{width:100%;height:auto;transition:transform .8s var(--ease)}
 .card:hover img{transform:scale(1.04)}
 .card:active{transform:scale(.985)}
 .card .cap{
-  position:absolute;inset:auto 0 0 0;padding:64px 22px 20px;
+  position:absolute;inset:auto 0 0 0;padding:56px 18px 16px;
   background:linear-gradient(to top,rgba(0,0,0,.72),transparent);
-  display:flex;flex-direction:column;gap:2px;
   opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s var(--ease);
 }
 .card:hover .cap,.card:focus-visible .cap{opacity:1;transform:none}
-.cap small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.cap strong{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#fff}
-.card.hide{display:none}
+.cap strong{font-size:16px;font-weight:600;letter-spacing:-.02em;color:#fff}
 
-/* ---------- Services ---------- */
-#servicios{background:var(--bg-alt)}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.panel{
-  background:#fff;border-radius:var(--radius);padding:40px 34px 44px;
-  box-shadow:0 0 0 1px rgba(0,0,0,.04);
+/* tile "hay más" */
+.more{
+  border-radius:var(--radius);background:linear-gradient(160deg,#2a2a2d,#161618);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  aspect-ratio:4/5;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
 }
-.panel .ico{
-  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:28px;
-  background:var(--bg-alt);color:var(--ink);
-}
-.panel svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.panel h3{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
-.panel p{color:var(--ink-2);font-size:17px;line-height:1.45}
+.more h3{font-size:clamp(19px,2.1vw,26px);line-height:1.15;font-weight:600;letter-spacing:-.03em}
+.more p{font-size:15px;line-height:1.35;color:#a1a1a6}
+.more .btn{align-self:flex-start;margin-top:6px;font-size:15px;padding:10px 18px}
+.more-row{text-align:center;margin-top:48px}
 
 /* ---------- About ---------- */
-.about{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
-.about .pic{
-  aspect-ratio:1;border-radius:var(--radius);display:grid;place-items:center;
-  background:linear-gradient(180deg,#fafafa,#d8d8dc);
-  box-shadow:0 0 0 1px var(--line);
-}
-.about .pic img{width:42%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.18));border-radius:22%}
+.about{max-width:700px}
 .about h2{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.04em;margin-bottom:22px}
 .about p{font-size:clamp(18px,2vw,21px);color:var(--ink-2);line-height:1.45;letter-spacing:-.015em}
-.about p+p{margin-top:18px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
-.tags span{font-size:14px;padding:7px 15px;border-radius:980px;background:var(--bg-alt);color:var(--ink)}
+.about p+p{margin-top:16px}
 
 /* ---------- Contact ---------- */
 #contacto{background:var(--bg-alt);text-align:center}
@@ -203,9 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb figure{max-width:min(92vw,1000px);text-align:center}
 .lb img{max-height:78vh;width:auto;margin-inline:auto;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .45s var(--ease)}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.lb figcaption{margin-top:18px;color:#f5f5f7}
-.lb figcaption small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a6;font-weight:600}
-.lb figcaption strong{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.lb figcaption{margin-top:18px;color:#f5f5f7;font-size:20px;font-weight:600;letter-spacing:-.02em}
 .lb button{
   position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
   display:grid;place-items:center;transition:background .2s;
@@ -218,13 +196,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
-  .cards3{grid-template-columns:1fr}
-  .about{grid-template-columns:1fr}
-  .about .pic{max-width:340px}
-  .grid{columns:2;column-gap:12px}
-  .card{margin-bottom:14px;border-radius:20px}
-  .card .cap{padding:40px 14px 12px}
-  .cap strong{font-size:15px}
+  .grid,.col{gap:12px}
+  .card,.more{border-radius:18px}
+  .card .cap{padding:40px 12px 10px}
+  .cap strong{font-size:14px}
+  .more{padding:18px}
+  .more p{font-size:13px}
   .nav ul{display:none}
   .lb .prev,.lb .next{top:auto;bottom:20px;translate:none}
   .lb .prev{left:calc(50% - 56px)}.lb .next{right:calc(50% - 56px)}
@@ -246,7 +223,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </a>
     <ul>
       <li><a href="#trabajos">Trabajos</a></li>
-      <li><a href="#servicios">Servicios</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
     </ul>
     <a href="#contacto" class="cta">Contacto</a>
@@ -259,12 +235,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="hero">
     <div class="wrap">
       <img class="logo reveal" src="assets/logo.png" alt="Logo de Camilo" width="88" height="88">
-      <p class="eyebrow reveal d1">Camilo · Diseñador gráfico</p>
-      <h1 class="reveal d1">Diseño que<br>se hace notar.</h1>
-      <p class="lead reveal d2">Flyers, gráfica gastronómica y contenido para redes. Piezas pensadas para detener el scroll.</p>
+      <p class="eyebrow reveal d1">Camilo</p>
+      <h1 class="reveal d1">Diseño gráfico.</h1>
+      <p class="lead reveal d2">Flyers, publicaciones para redes y gráfica para locales y eventos.</p>
       <div class="actions reveal d3">
         <a class="btn" href="#trabajos">Ver trabajos</a>
-        <a class="btn ghost" href="#contacto">Hablemos ›</a>
+        <a class="btn ghost" href="#contacto">Escribime ›</a>
       </div>
     </div>
     <div class="showcase" aria-hidden="true">
@@ -279,88 +255,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section id="trabajos">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Trabajos seleccionados.</h2>
-        <p>Una muestra de mis últimos proyectos para eventos, gastronomía y marcas.</p>
+        <h2>Algunos de mis trabajos.</h2>
+        <p>Esto es solo una parte. Si querés ver más, pedímelo por WhatsApp.</p>
       </div>
 
-      <div class="filters reveal" role="group" aria-label="Filtrar trabajos">
-        <button aria-pressed="true" data-f="all">Todos</button>
-        <button aria-pressed="false" data-f="eventos">Eventos</button>
-        <button aria-pressed="false" data-f="gastronomia">Gastronomía</button>
-        <button aria-pressed="false" data-f="publicidad">Publicidad</button>
-      </div>
-
+      <!-- El orden de abajo es el orden de lectura; el JS lo reparte en columnas. -->
       <div class="grid" id="grid">
-        <button class="card reveal" data-cat="eventos" data-title="SURF · DJ Mateo" data-label="Eventos">
-          <img src="assets/surf-dj-mateo.webp" alt="Flyer SURF con DJ Mateo, sábado 23 de mayo" width="1080" height="1920" loading="lazy">
-          <span class="cap"><small>Eventos</small><strong>SURF · DJ Mateo</strong></span>
-        </button>
-        <button class="card reveal" data-cat="gastronomia" data-title="Ambi Burgers · Doble Smash" data-label="Gastronomía">
+        <button class="card reveal" data-title="Ambi Burgers · Doble Smash">
           <img src="assets/ambi-burgers.webp" alt="Publicación de Ambi Burgers: Doble Smash, puro sabor" width="1122" height="1402" loading="lazy">
-          <span class="cap"><small>Gastronomía</small><strong>Ambi Burgers · Doble Smash</strong></span>
+          <span class="cap"><strong>Ambi Burgers · Doble Smash</strong></span>
         </button>
-        <button class="card reveal" data-cat="eventos" data-title="Tokyo Club · Noche del Pico Dulce" data-label="Eventos">
-          <img src="assets/tokyo-club.webp" alt="Flyer Tokyo Club: Noche del Pico Dulce" width="938" height="1668" loading="lazy">
-          <span class="cap"><small>Eventos</small><strong>Tokyo Club · Noche del Pico Dulce</strong></span>
-        </button>
-        <button class="card reveal" data-cat="gastronomia" data-title="En Casa Bicae" data-label="Gastronomía">
+        <button class="card reveal" data-title="En Casa Bicae">
           <img src="assets/casa-bicae.webp" alt="Publicación de En Casa Bicae: Vení a comer" width="1080" height="1350" loading="lazy">
-          <span class="cap"><small>Gastronomía</small><strong>En Casa Bicae</strong></span>
+          <span class="cap"><strong>En Casa Bicae</strong></span>
         </button>
-        <button class="card reveal" data-cat="eventos" data-title="Original Club · Noche de Karaoke" data-label="Eventos">
+        <button class="card reveal" data-title="Original Club · Noche de Karaoke">
           <img src="assets/original-club.webp" alt="Flyer Original Club: Noche de Karaoke" width="1081" height="1920" loading="lazy">
-          <span class="cap"><small>Eventos</small><strong>Original Club · Noche de Karaoke</strong></span>
+          <span class="cap"><strong>Original Club · Noche de Karaoke</strong></span>
         </button>
-        <button class="card reveal" data-cat="publicidad" data-title="Pistas para cantantes" data-label="Publicidad">
+        <button class="card reveal" data-title="Pistas para cantantes">
           <img src="assets/pistas-cantantes.webp" alt="Publicación Pistas para cantantes 2025" width="728" height="727" loading="lazy">
-          <span class="cap"><small>Publicidad</small><strong>Pistas para cantantes</strong></span>
+          <span class="cap"><strong>Pistas para cantantes</strong></span>
         </button>
-        <button class="card reveal" data-cat="gastronomia" data-title="Mega Burguer Animal" data-label="Gastronomía">
+        <button class="card reveal" data-title="Tokyo Club · Noche del Pico Dulce">
+          <img src="assets/tokyo-club.webp" alt="Flyer Tokyo Club: Noche del Pico Dulce" width="938" height="1668" loading="lazy">
+          <span class="cap"><strong>Tokyo Club · Noche del Pico Dulce</strong></span>
+        </button>
+        <button class="card reveal" data-title="SURF · DJ Mateo">
+          <img src="assets/surf-dj-mateo.webp" alt="Flyer SURF con DJ Mateo, sábado 23 de mayo" width="1080" height="1920" loading="lazy">
+          <span class="cap"><strong>SURF · DJ Mateo</strong></span>
+        </button>
+        <div class="more reveal">
+          <h3>Hay muchos más.</h3>
+          <p>Pedime y te muestro más trabajos.</p>
+          <a class="btn" data-wa target="_blank" rel="noopener" hidden>Pedir más trabajos</a>
+        </div>
+        <button class="card reveal" data-title="Mega Burguer Animal">
           <img src="assets/mega-burguer-animal.webp" alt="Flyer Mega Burguer Animal con delivery" width="736" height="1308" loading="lazy">
-          <span class="cap"><small>Gastronomía</small><strong>Mega Burguer Animal</strong></span>
+          <span class="cap"><strong>Mega Burguer Animal</strong></span>
         </button>
       </div>
-    </div>
-  </section>
 
-  <!-- SERVICIOS -->
-  <section id="servicios">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Qué hago.</h2>
-        <p>Diseño claro, con carácter y listo para publicar.</p>
-      </div>
-      <div class="cards3">
-        <article class="panel reveal">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
-          <h3>Flyers y eventos</h3>
-          <p>Cartelería para fiestas, shows y locales nocturnos, con jerarquía fuerte y lectura inmediata.</p>
-        </article>
-        <article class="panel reveal d1">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h16M6 12a6 6 0 0 0 12 0M9 8c0-1.5 1-2 1-3.5M14 8c0-1.5 1-2 1-3.5"/></svg></div>
-          <h3>Gráfica gastronómica</h3>
-          <p>Piezas que hacen que la comida se vea irresistible: retoque, composición y tipografía a medida.</p>
-        </article>
-        <article class="panel reveal d2">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></div>
-          <h3>Contenido para redes</h3>
-          <p>Posts e historias con identidad consistente, en los formatos que pide cada plataforma.</p>
-        </article>
+      <div class="more-row reveal">
+        <a class="btn" data-wa target="_blank" rel="noopener" hidden>Pedir más trabajos</a>
       </div>
     </div>
   </section>
 
   <!-- SOBRE MÍ -->
   <section id="sobre-mi">
-    <div class="wrap about">
-      <div class="pic reveal"><img src="assets/logo.png" alt="Logo de Camilo" width="512" height="512" loading="lazy"></div>
-      <div class="reveal d1">
+    <div class="wrap">
+      <div class="about reveal">
         <h2>Hola, soy Camilo.</h2>
-        <p>Soy diseñador gráfico y me dedico a crear piezas visuales para marcas, locales y eventos. Me gusta el contraste, la tipografía con personalidad y los detalles que hacen que algo se sienta profesional.</p>
-        <p>Si tenés una idea, un evento o un negocio que necesita verse mejor, lo armamos juntos.</p>
-        <div class="tags">
-          <span>Flyers</span><span>Redes sociales</span><span>Retoque fotográfico</span><span>Tipografía</span>
-        </div>
+        <p>Soy diseñador gráfico. Hago flyers para eventos, publicaciones para locales de comida y contenido para redes.</p>
+        <p>Si necesitás algo para tu negocio, escribime y lo vemos.</p>
       </div>
     </div>
   </section>
@@ -368,8 +316,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <!-- CONTACTO -->
   <section id="contacto">
     <div class="wrap">
-      <h2 class="reveal">Hagamos algo<br>increíble.</h2>
-      <p class="reveal d1">Contame sobre tu proyecto y te respondo a la brevedad.</p>
+      <h2 class="reveal">¿Tenés un proyecto?</h2>
+      <p class="reveal d1">Escribime por WhatsApp o por mail.</p>
       <div class="links reveal d2" id="contactLinks">
         <a class="primary" data-k="email" hidden>
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Enviar email
@@ -399,7 +347,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <button class="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   <figure>
     <img id="lbImg" src="" alt="">
-    <figcaption><small id="lbCat"></small><strong id="lbTitle"></strong></figcaption>
+    <figcaption id="lbTitle"></figcaption>
   </figure>
 </div>
 
@@ -428,6 +376,9 @@ const CONTACT = {
     const v = (CONTACT[a.dataset.k]||"").trim();
     if(v){ a.href = urls[a.dataset.k](v); a.hidden = false; }
   });
+  /* Botones "Pedir más trabajos": abren el chat de WhatsApp vacío, sin mensaje armado. */
+  const wa = (CONTACT.whatsapp||"").trim();
+  if(wa) document.querySelectorAll("[data-wa]").forEach(a=>{ a.href = urls.whatsapp(wa); a.hidden = false; });
   document.getElementById("yr").textContent = new Date().getFullYear();
 })();
 
@@ -437,40 +388,42 @@ const io = new IntersectionObserver(es=>{
 },{threshold:.12, rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
-/* ---------- filtros ---------- */
-const cards = [...document.querySelectorAll(".card")];
-document.querySelectorAll(".filters button").forEach(b=>{
-  b.addEventListener("click",()=>{
-    document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed", x===b));
-    cards.forEach(c=>{
-      const show = b.dataset.f==="all" || c.dataset.cat===b.dataset.f;
-      c.classList.toggle("hide", !show);
-      if(show) c.classList.add("in");
-    });
+/* ---------- galería en columnas (4 en escritorio, 2 en móvil) ---------- */
+const grid = document.getElementById("grid");
+const items = [...grid.children];                       // orden de lectura
+const cards = items.filter(el=>el.classList.contains("card"));
+function layout(){
+  const n = window.innerWidth > 860 ? 4 : 2;
+  if(grid.dataset.n === String(n)) return;
+  grid.dataset.n = n;
+  grid.replaceChildren();
+  const cols = Array.from({length:n}, ()=>{
+    const c = document.createElement("div"); c.className = "col"; grid.appendChild(c); return c;
   });
-});
+  items.forEach((el,i)=>cols[i % n].appendChild(el));
+}
+layout();
+window.addEventListener("resize", layout);
 
 /* ---------- lightbox ---------- */
 const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"),
-      lbTitle = document.getElementById("lbTitle"), lbCat = document.getElementById("lbCat");
+      lbTitle = document.getElementById("lbTitle");
 let idx = 0, lastFocus = null;
-const visible = () => cards.filter(c=>!c.classList.contains("hide"));
 
 function show(i){
-  const list = visible(); if(!list.length) return;
-  idx = (i + list.length) % list.length;
-  const c = list[idx], im = c.querySelector("img");
+  idx = (i + cards.length) % cards.length;
+  const c = cards[idx], im = c.querySelector("img");
   lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
-  lbTitle.textContent = c.dataset.title; lbCat.textContent = c.dataset.label;
+  lbTitle.textContent = c.dataset.title;
 }
 function open(c){
   lastFocus = document.activeElement;
-  show(visible().indexOf(c));
-  lb.classList.add("open"); document.body.style.overflow="hidden";
+  show(cards.indexOf(c));
+  lb.classList.add("open"); document.body.style.overflow = "hidden";
   lb.querySelector(".x").focus();
 }
 function close(){
-  lb.classList.remove("open"); document.body.style.overflow="";
+  lb.classList.remove("open"); document.body.style.overflow = "";
   if(lastFocus) lastFocus.focus();
 }
 cards.forEach(c=>c.addEventListener("click",()=>open(c)));
