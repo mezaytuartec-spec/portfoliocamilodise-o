@@ -6,6 +6,7 @@
 <title>Camilo · Diseñador gráfico</title>
 <meta name="description" content="Portfolio de Camilo, diseñador gráfico. Flyers, gráfica gastronómica y contenido para redes sociales.">
 <meta name="theme-color" content="#fbfbfd">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Camilo · Diseñador gráfico">
 <meta property="og:description" content="Flyers, gráfica gastronómica y contenido para redes sociales.">
 <meta property="og:image" content="assets/surf-dj-mateo.webp">
@@ -13,7 +14,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 
 <style>
 :root{
@@ -25,11 +27,12 @@
   --accent:#0071e3;
   --accent-hover:#0077ed;
   --radius:24px;
+  --nav-h:52px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav-h)}
 body{
   font-family:var(--font);
   background:var(--bg);
@@ -38,6 +41,7 @@ body{
   letter-spacing:-.011em;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
 }
 [hidden]{display:none!important}
 img{display:block;max-width:100%;height:auto}
@@ -50,7 +54,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- Nav ---------- */
 .nav{
-  position:fixed;inset:0 0 auto 0;z-index:50;height:52px;
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  height:calc(var(--nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
   background:rgba(251,251,253,.72);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid var(--line);
@@ -60,69 +65,70 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand img{width:26px;height:26px;border-radius:7px;box-shadow:0 0 0 1px var(--line)}
 .nav ul{display:flex;gap:28px;list-style:none}
 .nav ul a{font-size:13px;color:var(--ink-2);transition:color .2s}
-.nav ul a:hover{color:var(--ink)}
 .nav .cta{
   font-size:13px;padding:6px 14px;border-radius:980px;background:var(--ink);color:#fff;
   transition:opacity .2s;
 }
-.nav .cta:hover{opacity:.8}
 
 /* ---------- Hero ---------- */
-.hero{padding:132px 0 0;text-align:center;overflow:hidden}
+.hero{padding:calc(132px + env(safe-area-inset-top)) 0 0;text-align:center;overflow:hidden}
 .hero .logo{
   width:88px;height:88px;border-radius:22px;margin:0 auto 32px;
   box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 1px var(--line),0 18px 40px -12px rgba(0,0,0,.25);
 }
 .eyebrow{font-size:19px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em;margin-bottom:10px}
 h1{
-  font-size:clamp(48px,9vw,104px);line-height:1.03;font-weight:700;letter-spacing:-.045em;
+  font-size:clamp(38px,11vw,104px);line-height:1.03;font-weight:700;letter-spacing:-.045em;
   background:linear-gradient(180deg,#1d1d1f 40%,#6e6e73);-webkit-background-clip:text;background-clip:text;color:transparent;
   padding-bottom:.08em;
 }
 .hero p.lead{
-  max-width:600px;margin:22px auto 0;font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink-2);letter-spacing:-.02em;
+  max-width:600px;margin:22px auto 0;font-size:clamp(18px,2.2vw,24px);line-height:1.35;color:var(--ink-2);letter-spacing:-.02em;
 }
 .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .btn{
   display:inline-flex;align-items:center;gap:6px;font-size:17px;padding:12px 24px;border-radius:980px;
   background:var(--accent);color:#fff;transition:background .2s,transform .2s var(--ease);
 }
-.btn:hover{background:var(--accent-hover);transform:scale(1.03)}
 .btn.ghost{background:transparent;color:var(--accent);padding-inline:10px}
-.btn.ghost:hover{background:transparent;text-decoration:underline;transform:none}
+.btn.sm{font-size:15px;padding:10px 20px}
 
 .showcase{
-  margin-top:72px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,2.4vw,28px);
-  padding-inline:24px;
+  width:min(980px,100% - 40px);margin:72px auto 0;
+  display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2.4vw,28px);
 }
 .showcase figure{
-  flex:0 0 auto;width:clamp(110px,24vw,300px);border-radius:clamp(14px,2.4vw,28px);overflow:hidden;
+  flex:1 1 0;min-width:0;border-radius:clamp(12px,2.4vw,28px);overflow:hidden;
   box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);
   background:#ddd;
 }
-.showcase figure:nth-child(2){width:clamp(130px,29vw,360px)}
+.showcase figure:nth-child(2){flex-grow:1.2}
 .showcase figure:nth-child(1),.showcase figure:nth-child(3){transform:translateY(40px)}
 .showcase img{width:100%;height:auto}
-.hero-fade{height:60px}
+.hero-fade{height:72px}
 
-/* ---------- Reveal ---------- */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.showcase figure.reveal.in:nth-child(1),.showcase figure.reveal.in:nth-child(3){transform:translateY(40px)}
+/* ---------- Reveal (solo con JS) ---------- */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .showcase figure.reveal{transform:translateY(60px)}
+.js .showcase figure.reveal.in:nth-child(1),.js .showcase figure.reveal.in:nth-child(3){transform:translateY(40px)}
+.js .showcase figure.reveal.in:nth-child(2){transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 /* ---------- Section base ---------- */
-section{padding:clamp(80px,12vw,140px) 0}
+section{padding:clamp(72px,12vw,140px) 0}
 .sec-head{text-align:center;margin-bottom:56px}
-.sec-head h2{font-size:clamp(36px,5.6vw,64px);line-height:1.06;font-weight:700;letter-spacing:-.04em}
-.sec-head p{margin:14px auto 0;max-width:520px;font-size:clamp(17px,2vw,21px);color:var(--ink-2);letter-spacing:-.015em}
+.sec-head h2{font-size:clamp(34px,5.6vw,64px);line-height:1.06;font-weight:700;letter-spacing:-.04em}
 
 /* ---------- Work (dark) ---------- */
 #trabajos{background:#000;color:#f5f5f7}
-#trabajos .sec-head p{color:#a1a1a6}
 
 .grid{display:flex;gap:20px;align-items:flex-start}
 .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+/* sin JS: cuadrícula simple */
+.grid:not([data-n]){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+/* con JS, oculta la galería hasta que se reparte en columnas */
+.js .grid:not([data-n]){visibility:hidden}
 
 .card{
   position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
@@ -130,76 +136,101 @@ section{padding:clamp(80px,12vw,140px) 0}
   transition:transform .5s var(--ease),opacity .9s var(--ease);
 }
 .card img{width:100%;height:auto;transition:transform .8s var(--ease)}
-.card:hover img{transform:scale(1.04)}
 .card:active{transform:scale(.985)}
 .card .cap{
   position:absolute;inset:auto 0 0 0;padding:56px 18px 16px;
   background:linear-gradient(to top,rgba(0,0,0,.72),transparent);
   opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s var(--ease);
 }
-.card:hover .cap,.card:focus-visible .cap{opacity:1;transform:none}
+.card:focus-visible .cap{opacity:1;transform:none}
 .cap strong{font-size:18px;font-weight:600;letter-spacing:-.02em;color:#fff}
 
-.btn.sm{font-size:15px;padding:10px 20px}
 .more-row{text-align:center;margin-top:44px}
 
 /* ---------- About ---------- */
 .about{max-width:700px}
-.about h2{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.04em;margin-bottom:22px}
+.about h2{font-size:clamp(32px,5vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.04em;margin-bottom:22px}
 .about p{font-size:clamp(18px,2vw,21px);color:var(--ink-2);line-height:1.45;letter-spacing:-.015em}
 .about p+p{margin-top:16px}
 
 /* ---------- Contact ---------- */
 #contacto{background:var(--bg-alt);text-align:center}
-#contacto h2{font-size:clamp(40px,7vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.045em}
+#contacto h2{font-size:clamp(36px,7vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.045em}
 #contacto p{margin:18px auto 0;max-width:520px;font-size:clamp(18px,2vw,22px);color:var(--ink-2)}
 .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
 .links a{
-  display:inline-flex;align-items:center;gap:10px;font-size:17px;padding:14px 26px;border-radius:980px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:17px;padding:14px 26px;border-radius:980px;
   background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s;
 }
-.links a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 10px 24px -8px rgba(0,0,0,.2)}
 .links a.primary{background:var(--accent);color:#fff;box-shadow:none}
 .links svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-footer{padding:26px 0 34px;background:var(--bg-alt);border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));background:var(--bg-alt);border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* ---------- Lightbox ---------- */
 .lb{
   position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:24px;
+  background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
 }
 .lb.open{display:flex;animation:fade .3s var(--ease)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .lb figure{max-width:min(92vw,1000px);text-align:center}
-.lb img{max-height:78vh;width:auto;margin-inline:auto;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .45s var(--ease)}
+.lb img{
+  max-width:100%;max-height:78vh;max-height:78dvh;width:auto;margin-inline:auto;
+  border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .45s var(--ease);
+}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .lb figcaption{margin-top:18px;color:#f5f5f7;font-size:20px;font-weight:600;letter-spacing:-.02em}
 .lb button{
   position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
   display:grid;place-items:center;transition:background .2s;
 }
-.lb button:hover{background:rgba(255,255,255,.26)}
 .lb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lb .x{top:20px;right:20px}
+.lb .x{top:max(20px,env(safe-area-inset-top));right:20px}
 .lb .prev{left:20px;top:50%;translate:0 -50%}
 .lb .next{right:20px;top:50%;translate:0 -50%}
+
+/* ---------- Hover solo donde existe el mouse ---------- */
+@media (hover:hover){
+  .nav ul a:hover{color:var(--ink)}
+  .nav .cta:hover{opacity:.8}
+  .btn:hover{background:var(--accent-hover);transform:scale(1.03)}
+  .btn.ghost:hover{background:transparent;text-decoration:underline;transform:none}
+  .card:hover img{transform:scale(1.04)}
+  .card:hover .cap{opacity:1;transform:none}
+  .links a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 10px 24px -8px rgba(0,0,0,.2)}
+  .lb button:hover{background:rgba(255,255,255,.26)}
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
   .grid,.col{gap:16px}
   .card{border-radius:20px}
   .nav ul{display:none}
-  .lb .prev,.lb .next{top:auto;bottom:20px;translate:none}
+  .nav .cta{font-size:14px;padding:9px 16px}
+  .hero{padding-top:calc(96px + env(safe-area-inset-top))}
+  .hero .logo{width:76px;height:76px;border-radius:19px;margin-bottom:24px}
+  .eyebrow{font-size:17px}
+  .showcase{margin-top:56px}
+  .showcase figure:nth-child(1),.showcase figure:nth-child(3),
+  .js .showcase figure.reveal.in:nth-child(1),.js .showcase figure.reveal.in:nth-child(3){transform:translateY(28px)}
+  .hero-fade{height:56px}
+  .sec-head{margin-bottom:36px}
+  .links{flex-direction:column;align-items:center}
+  .links a{width:100%;max-width:320px}
+  .lb .prev,.lb .next{top:auto;bottom:max(20px,env(safe-area-inset-bottom));translate:none}
   .lb .prev{left:calc(50% - 56px)}.lb .next{right:calc(50% - 56px)}
+  .lb img{max-height:70vh;max-height:70dvh}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
 }
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -232,9 +263,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
     <div class="showcase" aria-hidden="true">
-      <figure class="reveal d1"><img src="assets/tokyo-club.webp" alt="" width="938" height="1668"></figure>
-      <figure class="reveal d2"><img src="assets/surf-dj-mateo.webp" alt="" width="1080" height="1920"></figure>
-      <figure class="reveal d3"><img src="assets/casa-bicae.webp" alt="" width="1080" height="1350"></figure>
+      <figure class="reveal d1"><img src="assets/tokyo-club-640.webp" srcset="assets/tokyo-club-640.webp 640w, assets/tokyo-club.webp 938w" sizes="(max-width:700px) 30vw, 300px" alt="" width="938" height="1668" decoding="async"></figure>
+      <figure class="reveal d2"><img src="assets/surf-dj-mateo-640.webp" srcset="assets/surf-dj-mateo-640.webp 640w, assets/surf-dj-mateo.webp 1080w" sizes="(max-width:700px) 36vw, 360px" alt="" width="1080" height="1920" decoding="async" fetchpriority="high"></figure>
+      <figure class="reveal d3"><img src="assets/casa-bicae-640.webp" srcset="assets/casa-bicae-640.webp 640w, assets/casa-bicae.webp 1080w" sizes="(max-width:700px) 30vw, 300px" alt="" width="1080" height="1350" decoding="async"></figure>
     </div>
     <div class="hero-fade"></div>
   </div>
@@ -247,34 +278,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <!-- Este es el orden de lectura (y el del móvil). El JS reparte las piezas en columnas
-           según su altura, y deja arriba las que no salen en la portada. -->
+           según su altura, y deja arriba las que no salen en la portada.
+           Para agregar un trabajo: copiá un bloque <button class="card"> y cambiá nombre de archivo, medidas y título.
+           sizes: móvil = ancho completo, tablet = mitad, escritorio = una de 3 columnas. -->
       <div class="grid" id="grid">
-        <button class="card reveal" data-title="Ambi Burgers · Doble Smash">
-          <img src="assets/ambi-burgers.webp" alt="Publicación de Ambi Burgers: Doble Smash, puro sabor" width="1122" height="1402" loading="lazy">
+        <button class="card reveal" data-title="Ambi Burgers · Doble Smash" data-full="assets/ambi-burgers.webp">
+          <img src="assets/ambi-burgers-640.webp" srcset="assets/ambi-burgers-640.webp 640w, assets/ambi-burgers.webp 1122w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Publicación de Ambi Burgers: Doble Smash, puro sabor" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="cap"><strong>Ambi Burgers · Doble Smash</strong></span>
         </button>
-        <button class="card reveal" data-title="Original Club · Noche de Karaoke">
-          <img src="assets/original-club.webp" alt="Flyer Original Club: Noche de Karaoke" width="1081" height="1920" loading="lazy">
+        <button class="card reveal" data-title="Original Club · Noche de Karaoke" data-full="assets/original-club.webp">
+          <img src="assets/original-club-640.webp" srcset="assets/original-club-640.webp 640w, assets/original-club.webp 1081w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Flyer Original Club: Noche de Karaoke" width="1081" height="1920" loading="lazy" decoding="async">
           <span class="cap"><strong>Original Club · Noche de Karaoke</strong></span>
         </button>
-        <button class="card reveal" data-title="Mega Burguer Animal">
-          <img src="assets/mega-burguer-animal.webp" alt="Flyer Mega Burguer Animal con delivery" width="736" height="1308" loading="lazy">
+        <button class="card reveal" data-title="Mega Burguer Animal" data-full="assets/mega-burguer-animal.webp">
+          <img src="assets/mega-burguer-animal-640.webp" srcset="assets/mega-burguer-animal-640.webp 640w, assets/mega-burguer-animal.webp 736w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Flyer Mega Burguer Animal con delivery" width="736" height="1308" loading="lazy" decoding="async">
           <span class="cap"><strong>Mega Burguer Animal</strong></span>
         </button>
-        <button class="card reveal" data-title="En Casa Bicae">
-          <img src="assets/casa-bicae.webp" alt="Publicación de En Casa Bicae: Vení a comer" width="1080" height="1350" loading="lazy">
+        <button class="card reveal" data-title="En Casa Bicae" data-full="assets/casa-bicae.webp">
+          <img src="assets/casa-bicae-640.webp" srcset="assets/casa-bicae-640.webp 640w, assets/casa-bicae.webp 1080w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Publicación de En Casa Bicae: Vení a comer" width="1080" height="1350" loading="lazy" decoding="async">
           <span class="cap"><strong>En Casa Bicae</strong></span>
         </button>
-        <button class="card reveal" data-title="Tokyo Club · Noche del Pico Dulce">
-          <img src="assets/tokyo-club.webp" alt="Flyer Tokyo Club: Noche del Pico Dulce" width="938" height="1668" loading="lazy">
+        <button class="card reveal" data-title="Tokyo Club · Noche del Pico Dulce" data-full="assets/tokyo-club.webp">
+          <img src="assets/tokyo-club-640.webp" srcset="assets/tokyo-club-640.webp 640w, assets/tokyo-club.webp 938w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Flyer Tokyo Club: Noche del Pico Dulce" width="938" height="1668" loading="lazy" decoding="async">
           <span class="cap"><strong>Tokyo Club · Noche del Pico Dulce</strong></span>
         </button>
-        <button class="card reveal" data-title="SURF · DJ Mateo">
-          <img src="assets/surf-dj-mateo.webp" alt="Flyer SURF con DJ Mateo, sábado 23 de mayo" width="1080" height="1920" loading="lazy">
+        <button class="card reveal" data-title="SURF · DJ Mateo" data-full="assets/surf-dj-mateo.webp">
+          <img src="assets/surf-dj-mateo-640.webp" srcset="assets/surf-dj-mateo-640.webp 640w, assets/surf-dj-mateo.webp 1080w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Flyer SURF con DJ Mateo, sábado 23 de mayo" width="1080" height="1920" loading="lazy" decoding="async">
           <span class="cap"><strong>SURF · DJ Mateo</strong></span>
         </button>
-        <button class="card reveal" data-title="Pistas para cantantes">
-          <img src="assets/pistas-cantantes.webp" alt="Publicación Pistas para cantantes 2025" width="728" height="727" loading="lazy">
+        <button class="card reveal" data-title="Pistas para cantantes" data-full="assets/pistas-cantantes.webp">
+          <img src="assets/pistas-cantantes-640.webp" srcset="assets/pistas-cantantes-640.webp 640w, assets/pistas-cantantes.webp 728w" sizes="(max-width:640px) calc(100vw - 48px), (max-width:1000px) 45vw, 440px" alt="Publicación Pistas para cantantes 2025" width="728" height="727" loading="lazy" decoding="async">
           <span class="cap"><strong>Pistas para cantantes</strong></span>
         </button>
       </div>
@@ -359,7 +392,7 @@ const CONTACT = {
     const v = (CONTACT[a.dataset.k]||"").trim();
     if(v){ a.href = urls[a.dataset.k](v); a.hidden = false; }
   });
-  /* Botones "Pedir más trabajos": abren el chat de WhatsApp vacío, sin mensaje armado. */
+  /* Botón "Pedir para ver más trabajos": abre el chat de WhatsApp vacío, sin mensaje armado. */
   const wa = (CONTACT.whatsapp||"").trim();
   if(wa) document.querySelectorAll("[data-wa]").forEach(a=>{ a.href = urls.whatsapp(wa); a.hidden = false; });
   document.getElementById("yr").textContent = new Date().getFullYear();
@@ -372,11 +405,36 @@ const io = new IntersectionObserver(es=>{
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 /* ---------- galería en columnas (3 en escritorio, 2 en tablet, 1 en móvil) ----------
-   Cada pieza va a la columna más baja, calculada con la proporción de su imagen,
-   así las columnas terminan casi a la misma altura. */
+   Las primeras piezas (en orden de lectura) quedan arriba de cada columna.
+   El resto se reparte para que las columnas terminen casi a la misma altura,
+   calculada con la proporción de cada imagen. */
 const grid = document.getElementById("grid");
 const cards = [...grid.children];                       // orden de lectura
 const ratio = el => { const im = el.querySelector("img"); return im.getAttribute("height") / im.getAttribute("width"); };
+
+function assign(n){
+  const m = cards.length, r = cards.map(ratio);
+  const a = new Array(m).fill(0);
+  if(n === 1) return a;
+  if(m > 12){                                           // muchas piezas: reparto simple
+    const h = new Array(n).fill(0);
+    r.forEach((v,i)=>{ const c = h.indexOf(Math.min(...h)); a[i] = c; h[c] += v; });
+    return a;
+  }
+  let best = a.slice(), bestScore = Infinity;           // pocas piezas: busca la combinación más pareja
+  const cur = new Array(m).fill(0), h = new Array(n).fill(0);
+  (function rec(i){
+    if(i === m){
+      const s = Math.max(...h) - Math.min(...h);
+      if(s < bestScore - 1e-9){ bestScore = s; best = cur.slice(); }
+      return;
+    }
+    for(let c = (i < n ? i : 0); c < (i < n ? i + 1 : n); c++){
+      cur[i] = c; h[c] += r[i]; rec(i + 1); h[c] -= r[i];
+    }
+  })(0);
+  return best;
+}
 function layout(){
   const w = window.innerWidth;
   const n = w > 1000 ? 3 : w > 640 ? 2 : 1;
@@ -386,43 +444,48 @@ function layout(){
   const cols = Array.from({length:n}, ()=>{
     const c = document.createElement("div"); c.className = "col"; grid.appendChild(c); return c;
   });
-  const h = new Array(n).fill(0);
-  cards.forEach(el=>{
-    const i = h.indexOf(Math.min(...h));
-    cols[i].appendChild(el); h[i] += ratio(el);
-  });
+  const a = assign(n);
+  cards.forEach((el,i)=>cols[a[i]].appendChild(el));
 }
 layout();
-window.addEventListener("resize", layout);
+let raf = 0;
+window.addEventListener("resize", ()=>{ cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
 
 /* ---------- lightbox ---------- */
 const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"),
       lbTitle = document.getElementById("lbTitle");
 let idx = 0, lastFocus = null;
+const isOpen = () => lb.classList.contains("open");
 
 function show(i){
   idx = (i + cards.length) % cards.length;
-  const c = cards[idx], im = c.querySelector("img");
-  lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+  const c = cards[idx];
+  lbImg.src = c.dataset.full;                          // versión grande
+  lbImg.alt = c.querySelector("img").alt;
   lbTitle.textContent = c.dataset.title;
+  [idx-1, idx+1].forEach(j=>{ new Image().src = cards[(j + cards.length) % cards.length].dataset.full; });
 }
 function open(c){
   lastFocus = document.activeElement;
   show(cards.indexOf(c));
   lb.classList.add("open"); document.body.style.overflow = "hidden";
-  lb.querySelector(".x").focus();
+  history.pushState({lb:1}, "");                       // el botón "atrás" del celular cierra la vista
+  lb.querySelector(".x").focus({preventScroll:true});
 }
-function close(){
+function close(fromPop){
+  if(!isOpen()) return;
   lb.classList.remove("open"); document.body.style.overflow = "";
-  if(lastFocus) lastFocus.focus();
+  if(!fromPop && history.state && history.state.lb) history.back();
+  if(lastFocus) lastFocus.focus({preventScroll:true});
 }
+window.addEventListener("popstate", ()=>close(true));
 cards.forEach(c=>c.addEventListener("click",()=>open(c)));
-lb.querySelector(".x").onclick = close;
+lb.querySelector(".x").onclick = ()=>close();
 lb.querySelector(".prev").onclick = ()=>show(idx-1);
 lb.querySelector(".next").onclick = ()=>show(idx+1);
 lb.addEventListener("click",e=>{ if(e.target===lb) close(); });
 document.addEventListener("keydown",e=>{
-  if(!lb.classList.contains("open")) return;
+  if(!isOpen()) return;
   if(e.key==="Escape") close();
   if(e.key==="ArrowLeft") show(idx-1);
   if(e.key==="ArrowRight") show(idx+1);
