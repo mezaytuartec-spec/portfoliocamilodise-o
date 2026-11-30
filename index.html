@@ -46,6 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+.wrap-wide{width:min(1360px,100% - 48px)}
 
 /* ---------- Nav ---------- */
 .nav{
@@ -120,8 +121,8 @@ section{padding:clamp(80px,12vw,140px) 0}
 #trabajos{background:#000;color:#f5f5f7}
 #trabajos .sec-head p{color:#a1a1a6}
 
-.grid{display:flex;gap:16px;align-items:flex-start}
-.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.grid{display:flex;gap:20px;align-items:flex-start}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
 
 .card{
   position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
@@ -137,19 +138,10 @@ section{padding:clamp(80px,12vw,140px) 0}
   opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s var(--ease);
 }
 .card:hover .cap,.card:focus-visible .cap{opacity:1;transform:none}
-.cap strong{font-size:16px;font-weight:600;letter-spacing:-.02em;color:#fff}
+.cap strong{font-size:18px;font-weight:600;letter-spacing:-.02em;color:#fff}
 
-/* tile "hay más" */
-.more{
-  border-radius:var(--radius);background:linear-gradient(160deg,#2a2a2d,#161618);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
-  aspect-ratio:4/5;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
-  transition:opacity .9s var(--ease),transform .9s var(--ease);
-}
-.more h3{font-size:clamp(19px,2.1vw,26px);line-height:1.15;font-weight:600;letter-spacing:-.03em}
-.more p{font-size:15px;line-height:1.35;color:#a1a1a6}
-.more .btn{align-self:flex-start;margin-top:6px;font-size:15px;padding:10px 18px}
-.more-row{text-align:center;margin-top:48px}
+.btn.sm{font-size:15px;padding:10px 20px}
+.more-row{text-align:center;margin-top:44px}
 
 /* ---------- About ---------- */
 .about{max-width:700px}
@@ -196,12 +188,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
-  .grid,.col{gap:12px}
-  .card,.more{border-radius:18px}
-  .card .cap{padding:40px 12px 10px}
-  .cap strong{font-size:14px}
-  .more{padding:18px}
-  .more p{font-size:13px}
+  .grid,.col{gap:16px}
+  .card{border-radius:20px}
   .nav ul{display:none}
   .lb .prev,.lb .next{top:auto;bottom:20px;translate:none}
   .lb .prev{left:calc(50% - 56px)}.lb .next{right:calc(50% - 56px)}
@@ -246,36 +234,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="showcase" aria-hidden="true">
       <figure class="reveal d1"><img src="assets/tokyo-club.webp" alt="" width="938" height="1668"></figure>
       <figure class="reveal d2"><img src="assets/surf-dj-mateo.webp" alt="" width="1080" height="1920"></figure>
-      <figure class="reveal d3"><img src="assets/mega-burguer-animal.webp" alt="" width="736" height="1308"></figure>
+      <figure class="reveal d3"><img src="assets/casa-bicae.webp" alt="" width="1080" height="1350"></figure>
     </div>
     <div class="hero-fade"></div>
   </div>
 
   <!-- TRABAJOS -->
   <section id="trabajos">
-    <div class="wrap">
+    <div class="wrap wrap-wide">
       <div class="sec-head reveal">
         <h2>Algunos de mis trabajos.</h2>
-        <p>Esto es solo una parte. Si querés ver más, pedímelo por WhatsApp.</p>
       </div>
 
-      <!-- El orden de abajo es el orden de lectura; el JS lo reparte en columnas. -->
+      <!-- Este es el orden de lectura (y el del móvil). El JS reparte las piezas en columnas
+           según su altura, y deja arriba las que no salen en la portada. -->
       <div class="grid" id="grid">
         <button class="card reveal" data-title="Ambi Burgers · Doble Smash">
           <img src="assets/ambi-burgers.webp" alt="Publicación de Ambi Burgers: Doble Smash, puro sabor" width="1122" height="1402" loading="lazy">
           <span class="cap"><strong>Ambi Burgers · Doble Smash</strong></span>
         </button>
-        <button class="card reveal" data-title="En Casa Bicae">
-          <img src="assets/casa-bicae.webp" alt="Publicación de En Casa Bicae: Vení a comer" width="1080" height="1350" loading="lazy">
-          <span class="cap"><strong>En Casa Bicae</strong></span>
-        </button>
         <button class="card reveal" data-title="Original Club · Noche de Karaoke">
           <img src="assets/original-club.webp" alt="Flyer Original Club: Noche de Karaoke" width="1081" height="1920" loading="lazy">
           <span class="cap"><strong>Original Club · Noche de Karaoke</strong></span>
         </button>
-        <button class="card reveal" data-title="Pistas para cantantes">
-          <img src="assets/pistas-cantantes.webp" alt="Publicación Pistas para cantantes 2025" width="728" height="727" loading="lazy">
-          <span class="cap"><strong>Pistas para cantantes</strong></span>
+        <button class="card reveal" data-title="Mega Burguer Animal">
+          <img src="assets/mega-burguer-animal.webp" alt="Flyer Mega Burguer Animal con delivery" width="736" height="1308" loading="lazy">
+          <span class="cap"><strong>Mega Burguer Animal</strong></span>
+        </button>
+        <button class="card reveal" data-title="En Casa Bicae">
+          <img src="assets/casa-bicae.webp" alt="Publicación de En Casa Bicae: Vení a comer" width="1080" height="1350" loading="lazy">
+          <span class="cap"><strong>En Casa Bicae</strong></span>
         </button>
         <button class="card reveal" data-title="Tokyo Club · Noche del Pico Dulce">
           <img src="assets/tokyo-club.webp" alt="Flyer Tokyo Club: Noche del Pico Dulce" width="938" height="1668" loading="lazy">
@@ -285,19 +273,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <img src="assets/surf-dj-mateo.webp" alt="Flyer SURF con DJ Mateo, sábado 23 de mayo" width="1080" height="1920" loading="lazy">
           <span class="cap"><strong>SURF · DJ Mateo</strong></span>
         </button>
-        <div class="more reveal">
-          <h3>Hay muchos más.</h3>
-          <p>Pedime y te muestro más trabajos.</p>
-          <a class="btn" data-wa target="_blank" rel="noopener" hidden>Pedir más trabajos</a>
-        </div>
-        <button class="card reveal" data-title="Mega Burguer Animal">
-          <img src="assets/mega-burguer-animal.webp" alt="Flyer Mega Burguer Animal con delivery" width="736" height="1308" loading="lazy">
-          <span class="cap"><strong>Mega Burguer Animal</strong></span>
+        <button class="card reveal" data-title="Pistas para cantantes">
+          <img src="assets/pistas-cantantes.webp" alt="Publicación Pistas para cantantes 2025" width="728" height="727" loading="lazy">
+          <span class="cap"><strong>Pistas para cantantes</strong></span>
         </button>
       </div>
 
       <div class="more-row reveal">
-        <a class="btn" data-wa target="_blank" rel="noopener" hidden>Pedir más trabajos</a>
+        <a class="btn sm" data-wa target="_blank" rel="noopener" hidden>Pedir para ver más trabajos</a>
       </div>
     </div>
   </section>
@@ -388,19 +371,26 @@ const io = new IntersectionObserver(es=>{
 },{threshold:.12, rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
-/* ---------- galería en columnas (4 en escritorio, 2 en móvil) ---------- */
+/* ---------- galería en columnas (3 en escritorio, 2 en tablet, 1 en móvil) ----------
+   Cada pieza va a la columna más baja, calculada con la proporción de su imagen,
+   así las columnas terminan casi a la misma altura. */
 const grid = document.getElementById("grid");
-const items = [...grid.children];                       // orden de lectura
-const cards = items.filter(el=>el.classList.contains("card"));
+const cards = [...grid.children];                       // orden de lectura
+const ratio = el => { const im = el.querySelector("img"); return im.getAttribute("height") / im.getAttribute("width"); };
 function layout(){
-  const n = window.innerWidth > 860 ? 4 : 2;
+  const w = window.innerWidth;
+  const n = w > 1000 ? 3 : w > 640 ? 2 : 1;
   if(grid.dataset.n === String(n)) return;
   grid.dataset.n = n;
   grid.replaceChildren();
   const cols = Array.from({length:n}, ()=>{
     const c = document.createElement("div"); c.className = "col"; grid.appendChild(c); return c;
   });
-  items.forEach((el,i)=>cols[i % n].appendChild(el));
+  const h = new Array(n).fill(0);
+  cards.forEach(el=>{
+    const i = h.indexOf(Math.min(...h));
+    cols[i].appendChild(el); h[i] += ratio(el);
+  });
 }
 layout();
 window.addEventListener("resize", layout);
